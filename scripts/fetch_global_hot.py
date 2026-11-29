@@ -54,7 +54,7 @@ def translate(text):
             "https://translate.googleapis.com/translate_a/single",
             params={"client": "gtx", "sl": "auto", "tl": "zh-CN", "dt": "t", "q": text},
             headers=HEADERS,
-            timeout=20,
+            timeout=8,
         )
         if r.status_code == 200:
             data = r.json()
