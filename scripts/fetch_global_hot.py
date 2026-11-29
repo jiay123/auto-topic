@@ -1,12 +1,14 @@
 # -*- coding: utf-8 -*-
-"""08:30 国外热榜（中文版）→ Server酱推送
+"""08:30 国外热榜（中文版，带白话简介）→ Server酱推送
 
-数据源：Hacker News 官方免费 API（https://hacker-news.firebaseio.com，无需 key）
-做法：取今天最热的 8 条，标题机翻成中文，保留原文标题 + 分数 + 讨论数 + 链接。
-跑在哪：GitHub Actions 云端（每天 08:30 北京时间），电脑不开机也照发。
-去重：global_hot_state.json 记当天已推，重复跑不会推第二遍。
+数据源：Hacker News 官方免费 API（无需 key）
+每条给：中文标题 + 「这啥意思」2-3 句白话 + 原文标题 + 分数/讨论 + 链接
+白话简介做法：抓原网页正文前几段 → 翻成中文 → 压成 2-3 句（0 成本，不依赖任何大模型）
+跑在哪：GitHub Actions 云端（每天 08:30 北京时间），电脑不开机也照发
+去重：global_hot_state.json 记当天已推
 """
 import os
+import re
 import sys
 import json
 import html
@@ -19,7 +21,8 @@ import requests
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(BASE, "global_hot_state.json")
 HN = "https://hacker-news.firebaseio.com/v0"
-HEADERS = {"User-Agent": "Mozilla/5.0 (auto-topic global hot)"}
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+HEADERS = {"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"}
 
 SENDKEY = os.environ.get("SENDKEY", "")
 if not SENDKEY:
@@ -45,12 +48,13 @@ def translate(text):
         return text
     if any("\u4e00" <= ch <= "\u9fff" for ch in text):
         return text
+    text = text[:1800]
     try:
         r = requests.get(
             "https://translate.googleapis.com/translate_a/single",
             params={"client": "gtx", "sl": "auto", "tl": "zh-CN", "dt": "t", "q": text},
             headers=HEADERS,
-            timeout=15,
+            timeout=20,
         )
         if r.status_code == 200:
             data = r.json()
@@ -62,7 +66,7 @@ def translate(text):
     try:
         r = requests.get(
             "https://api.mymemory.translated.net/get",
-            params={"q": text, "langpair": "en|zh-CN"},
+            params={"q": text[:500], "langpair": "en|zh-CN"},
             headers=HEADERS,
             timeout=15,
         )
@@ -73,6 +77,53 @@ def translate(text):
     except Exception:
         pass
     return text
+
+
+def page_text(url):
+    """抓网页正文前几段（只要 <p> 里够长的），抓不到返回空。"""
+    try:
+        r = requests.get(url, headers=HEADERS, timeout=12)
+        if r.status_code != 200:
+            return ""
+        ctype = r.headers.get("Content-Type", "")
+        if "html" not in ctype.lower():
+            return ""
+        h = r.text
+        h = re.sub(r"(?is)<(script|style|nav|header|footer|aside|form|noscript)[^>]*>.*?</\1>", " ", h)
+        m = re.search(r"(?is)<article[^>]*>(.*?)</article>", h)
+        body = m.group(1) if m else h
+        paras = re.findall(r"(?is)<p[^>]*>(.*?)</p>", body)
+        out = []
+        for p in paras:
+            t = html.unescape(re.sub(r"(?s)<[^>]+>", " ", p))
+            t = re.sub(r"\s+", " ", t).strip()
+            if len(t) > 60:
+                out.append(t)
+            if len(out) >= 3:
+                break
+        return " ".join(out)[:900]
+    except Exception:
+        return ""
+
+
+def cut_sentences(text, n=3, limit=160):
+    """只留前 n 句，最多 limit 字。"""
+    text = re.sub(r"\s+", " ", text).strip()
+    parts = re.split(r"(?<=[。！？!?])", text)
+    out = ""
+    cnt = 0
+    for p in parts:
+        p = p.strip()
+        if not p:
+            continue
+        out += p
+        cnt += 1
+        if cnt >= n or len(out) >= limit:
+            break
+    out = out.strip()
+    if len(out) > limit:
+        out = out[:limit].rstrip() + "…"
+    return out
 
 
 def fetch_top(limit=8):
@@ -88,7 +139,7 @@ def fetch_top(limit=8):
                 "score": it.get("score") or 0,
                 "comments": it.get("descendants") or 0,
                 "url": it.get("url") or "https://news.ycombinator.com/item?id=%s" % i,
-                "hn": "https://news.ycombinator.com/item?id=%s" % i,
+                "selftext": it.get("text") or "",
             }
         except Exception:
             return None
@@ -97,6 +148,21 @@ def fetch_top(limit=8):
         items = [x for x in ex.map(one, ids) if x]
     items.sort(key=lambda x: x["score"], reverse=True)
     return items[:limit]
+
+
+def build_brief(it):
+    """一条的白话简介：优先原文正文，其次 HN 自述，最后只翻标题。"""
+    raw = ""
+    if it.get("selftext"):
+        raw = html.unescape(re.sub(r"(?s)<[^>]+>", " ", it["selftext"]))
+    if len(raw) < 120:
+        raw = page_text(it["url"])
+    if len(raw) >= 80:
+        zh = translate(raw)
+        s = cut_sentences(zh, n=3, limit=170)
+        if s and not s.startswith("http"):
+            return s
+    return ""
 
 
 def main():
@@ -119,21 +185,28 @@ def main():
         print("没抓到条目")
         return 1
 
+    # 简介并行生成
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        briefs = list(ex.map(build_brief, items))
+
     lines = [
-        "**❓ 这是什么**：国外技术圈（Hacker News）今天最热的话题。看老外在关心什么、找选题用。",
+        "**❓ 这是什么**：国外技术圈（Hacker News）今天最热的话题，看老外在关心什么、顺便找选题。",
         "",
         "———",
         "",
     ]
-    for i, it in enumerate(items, 1):
+    for i, (it, brief) in enumerate(zip(items, briefs), 1):
         zh = translate(it["title"])
         lines.append("**%d. %s**" % (i, zh))
+        if brief:
+            lines.append("💡 这啥意思：%s" % brief)
+        else:
+            lines.append("💡 这啥意思：这条没抓到正文，点下面链接看原文。")
         if zh.strip() != it["title"].strip():
             lines.append("原文：%s" % it["title"])
         lines.append("🔥 %s 分 · %s 条讨论" % (format(it["score"], ","), format(it["comments"], ",")))
         lines.append(it["url"])
         lines.append("")
-        time.sleep(0.3)
 
     lines.append("———")
     lines.append("> 云端自动跑，电脑不开也照发。想看某条细节，回我编号。")
@@ -146,7 +219,7 @@ def main():
     try:
         r = requests.post(
             "https://sctapi.ftqq.com/%s.send" % SENDKEY,
-            data={"title": "🌍 国外热榜 %s（%d条）" % (datetime.now().strftime("%m-%d"), len(items)), "desp": desp},
+            data={"title": "🌍 国外热榜 %s（%d条·带白话简介）" % (datetime.now().strftime("%m-%d"), len(items)), "desp": desp},
             timeout=20,
         )
     except Exception as e:
@@ -160,7 +233,7 @@ def main():
                 json.dump({"date": today, "count": len(items)}, f, ensure_ascii=False)
         except Exception:
             pass
-        print("推送完成：%d 条" % len(items))
+        print("推送完成：%d 条（其中 %d 条带简介）" % (len(items), sum(1 for b in briefs if b)))
         return 0
     return 1
 
