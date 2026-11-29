@@ -21,6 +21,8 @@ on:
   schedule:
     # 06:30 北京时间 = 22:30 UTC（前一天）—— AI 资讯 + 今日热点选题
     - cron: '30 22 * * *'
+    # 08:30 北京时间 = 00:30 UTC —— 国外热榜（中文翻译版）
+    - cron: '30 0 * * *'
     # 13:00 北京时间 = 05:00 UTC —— GitHub 项目兜底
     - cron: '0 5 * * *'
   workflow_dispatch:
@@ -83,6 +85,35 @@ jobs:
           git config user.name "auto-topic-bot"
           git add state_news_dedup.json push_marker.json zhihu_hot.json
           git commit -m "chore: 更新新闻去重状态 $(date +%F)" || echo "no changes"
+          git pull --rebase origin main || true
+          git push
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  global-hot:
+    # 08:30 国外热榜（中文翻译）—— 老贾 11/29 定：电脑不开机也要推
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '30 0 * * *' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - name: 拉取最新状态
+        run: git pull --ff-only origin main || true
+      - name: 抓国外热榜并翻译推送
+        run: python scripts/fetch_global_hot.py
+        env:
+          SENDKEY: ${{ secrets.SENDKEY }}
+      - name: 提交去重状态
+        run: |
+          git config user.email "bot@auto-topic.local"
+          git config user.name "auto-topic-bot"
+          git add global_hot_state.json
+          git commit -m "chore: 国外热榜去重 $(date +%F)" || echo "no changes"
           git pull --rebase origin main || true
           git push
         env:
