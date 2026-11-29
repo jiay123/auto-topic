@@ -88,8 +88,75 @@ def get_category(repo):
     return None
 
 
+def translate_text(text):
+    """英文描述→中文（Google 免费端点，失败留原文）"""
+    if not text:
+        return text
+    if any("\u4e00" <= ch <= "\u9fff" for ch in text):
+        return text
+    if text in _TR_CACHE:
+        return _TR_CACHE[text]
+    out = text
+    try:
+        r = requests.get(
+            "https://translate.googleapis.com/translate_a/single",
+            params={"client": "gtx", "sl": "auto", "tl": "zh-CN", "dt": "t", "q": text[:1200]},
+            headers={"User-Agent": "Mozilla/5.0"},
+            timeout=6,
+        )
+        if r.status_code == 200:
+            data = r.json()
+            s = "".join(seg[0] for seg in data[0] if seg and seg[0]).strip()
+            if s:
+                out = s
+    except Exception:
+        pass
+    if out == text:
+        try:
+            import html as _html
+            r = requests.get(
+                "https://api.mymemory.translated.net/get",
+                params={"q": text[:800], "langpair": "en|zh-CN"},
+                headers={"User-Agent": "Mozilla/5.0"},
+                timeout=12,
+            )
+            if r.status_code == 200:
+                s = (_html.unescape((r.json().get("responseData") or {}).get("translatedText") or "")).strip()
+                if s:
+                    out = s
+        except Exception:
+            pass
+    # 机翻常见词修正（AI 语境）
+    for a, b in (("代理工程平台", "AI 智能体开发平台"), ("用户友好的", "好上手的"), ("代理", "智能体")):
+        out = out.replace(a, b)
+    _TR_CACHE[text] = out
+    return out
+
+
+_TR_CACHE = {}
+
+
+def _fresh(pushed_at):
+    """最近更新时间说人话"""
+    try:
+        from datetime import datetime, timezone
+        t = datetime.fromisoformat(pushed_at.replace("Z", "+00:00"))
+        days = (datetime.now(timezone.utc) - t).days
+        if days <= 1:
+            return "今天还在更新"
+        if days <= 7:
+            return f"{days} 天前更新"
+        if days <= 60:
+            return f"{days} 天前更新"
+        if days <= 365:
+            return f"{days//30} 个月没动（慎用）"
+        return "一年多没动（慎用）"
+    except Exception:
+        return ""
+
+
 def build_cn_card(repo, idx=None):
-    """生成排版清晰的中文项目卡片，标题在上，要点分段，空行隔开"""
+    """中文项目卡片：一句人话说明 + 真实数据 + 链接"""
     desc = (repo.get("description") or "").lower()
     topics = [t.lower() for t in repo.get("topics", [])]
     name = (repo.get("name") or "").lower()
@@ -99,53 +166,37 @@ def build_cn_card(repo, idx=None):
     lang = repo.get("language") or "多语言"
     repo_name = repo.get("full_name") or repo.get("name", "")
 
-    title, points = None, None
+    title = None
     for card in CN_CARDS:
         if any(k in blob for k in card["keys"]):
             title = card["title"]
             break
 
-    # 要点一律用项目自己的真实描述/真实数据，绝不套用编好的话术
-    pts = []
+    # 一句话说明：把项目自己的英文描述翻成中文，不编造
+    one = ""
     if repo.get("description"):
-        d = repo["description"].strip()
-        # 英文描述太长不适合微信竖排，截断到可读长度
-        pts.append(d[:110] + ("…" if len(d) > 110 else ""))
-    if topics:
-        tag_cn = "、".join(topics[:3])
-        pts.append(f"标签：{tag_cn}")
-    else:
-        pts.append(f"{lang} 写的，{stars_k} 星")
-    if repo.get("language"):
-        pts.append(f"主要语言：{repo['language']}")
-    while len(pts) < 3:
-        pts.append("详见项目主页 README")
-    points = pts[:3]
+        one = translate_text(repo["description"].strip())
+        one = one.strip()
+        if len(one) > 120:
+            one = one[:120].rstrip() + "…"
+    if not one:
+        one = title or "详见项目主页 README"
 
-    if not title:
-        raw_name = repo.get("name", "").replace("-", " ").replace("_", " ")
-        topic_str = "、".join(topics[:3]) if topics else ""
-        title = raw_name if not topic_str else f"{raw_name}（{topic_str}）"
+    fresh = _fresh(repo.get("pushed_at") or "")
+    meta = f"⭐ {stars_k} 星 · {lang}"
+    if fresh:
+        meta += f" · {fresh}"
 
     url = repo.get("html_url", "")
-
     head = f"【{idx}】📌 {repo_name}" if idx else f"📌 {repo_name}"
-    sub = f"🏷 {title}"
 
-    # 排版优化：编号+项目名 / 分类 / 每个要点单独成段（段间空行）/ 底部信息
     lines = [
         head,
         "",
-        sub,
+        f"💡 这啥意思：{one}",
         "",
-        f"  · {points[0]}",
-        "",
-        f"  · {points[1]}",
-        "",
-        f"  · {points[2]}",
-        "",
-        f"  ⭐ {stars_k}  |  {lang}",
-        f"  🔗 {url}",
+        meta,
+        f"🔗 {url}",
         "",
         "————————————",
         "",
