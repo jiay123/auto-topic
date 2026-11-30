@@ -3,7 +3,13 @@
 
 数据源：Hacker News 官方免费 API（无需 key）
 每条给：中文标题 + 「这啥意思」2-3 句白话 + 原文标题 + 分数/讨论 + 链接
-白话简介做法：抓原网页正文前几段 → 翻成中文 → 压成 2-3 句（0 成本，不依赖任何大模型）
+
+白话简介三层兜底（v2，2026-11-30 修）：
+  1) 直接抓原文正文
+  2) r.jina.ai 免费代理（治 403 / JS 渲染 / 超时）
+  3) HN 评论区（热门帖必有讨论，抓高赞几条翻中文）
+  4) 标题兜底（Show HN / Ask HN / 普通文章，保证永远有内容）
+
 跑在哪：GitHub Actions 云端（每天 08:30 北京时间），电脑不开机也照发
 去重：global_hot_state.json 记当天已推
 """
@@ -79,8 +85,50 @@ def translate(text):
     return text
 
 
-def page_text(url):
-    """抓网页正文前几段（只要 <p> 里够长的），抓不到返回空。"""
+def _strip_html(s):
+    s = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", s)
+    s = html.unescape(re.sub(r"(?s)<[^>]+>", " ", s))
+    return re.sub(r"\s+", " ", s).strip()
+
+
+# 抓到的正文里如果出现这些，说明是登录墙/反爬页，不是正文
+JUNK_PATTERNS = (
+    "signed in through another tab", "sign in to continue", "enable javascript",
+    "access denied", "403 forbidden", "just a moment", "are you a robot",
+    "verify you are human", "checking your browser", "cookie policy",
+    "subscribe to continue", "log in to continue", "please log in",
+    "you are signed in", "reload to refresh",
+)
+
+
+def is_junk(text):
+    tl = (text or "").lower()
+    return any(k in tl for k in JUNK_PATTERNS)
+
+
+def _github_issue_text(url):
+    """GitHub issue 专门走 API，免费可靠，不受登录墙影响。"""
+    m = re.match(r"https?://github\.com/([^/]+)/([^/]+)/issues/(\d+)", url)
+    if not m:
+        return ""
+    owner, repo, num = m.group(1), m.group(2), m.group(3)
+    try:
+        r = requests.get("https://api.github.com/repos/%s/%s/issues/%s" % (owner, repo, num),
+                         headers=dict(HEADERS, Accept="application/vnd.github+json"), timeout=10)
+        if r.status_code == 200:
+            d = r.json()
+            body = _strip_html(d.get("body") or "")
+            title = d.get("title") or ""
+            t = (title + "。 " + body).strip()
+            if len(t) > 20 and not is_junk(t):
+                return t[:900]
+    except Exception:
+        pass
+    return ""
+
+
+def _direct_text(url):
+    """直接抓网页正文前几段（只要 <p> 里够长的）。"""
     try:
         r = requests.get(url, headers=HEADERS, timeout=12)
         if r.status_code != 200:
@@ -106,6 +154,69 @@ def page_text(url):
         return ""
 
 
+def _jina_text(url, timeout=25):
+    """r.jina.ai 免费代理：把任意网页转成纯文本。治 403 / JS 渲染 / 超时。"""
+    try:
+        r = requests.get("https://r.jina.ai/" + url, headers={"User-Agent": UA, "Accept": "text/plain"}, timeout=timeout)
+        if r.status_code != 200:
+            return ""
+        t = r.text
+        # 去掉 jina 自己的头部信息
+        t = re.sub(r"(?is)^Title:.*", "", t, count=1)
+        t = re.sub(r"(?is)URL Source:.*", "", t, count=1)
+        t = re.sub(r"(?is)Markdown Content:", "", t)
+        t = re.sub(r"(?is)!\[[^\]]*\]\([^)]*\)", " ", t)
+        t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", t)
+        t = re.sub(r"[#*>`_~-]{2,}", " ", t)
+        t = re.sub(r"\s+", " ", t).strip()
+        return t[:1000]
+    except Exception:
+        return ""
+
+
+def page_text(url):
+    """正文：GitHub issue 走 API → 直接抓 → jina 代理。全部过滤登录墙。"""
+    if "github.com" in url:
+        g = _github_issue_text(url)
+        if len(g) >= 60:
+            return g
+    t = _direct_text(url)
+    if len(t) >= 80 and not is_junk(t):
+        return t
+    t2 = _jina_text(url)
+    if len(t2) >= 80 and not is_junk(t2):
+        return t2
+    return ""
+
+
+def hn_comments_text(item_id, max_kids=6):
+    """HN 评论区兜底：抓前几条评论，拼起来。热门帖一定有料。"""
+    try:
+        it = get_json("%s/item/%s.json" % (HN, item_id))
+        kids = (it or {}).get("kids") or []
+    except Exception:
+        return ""
+    kids = kids[:max_kids]
+    if not kids:
+        return ""
+
+    def one(k):
+        try:
+            c = get_json("%s/item/%s.json" % (HN, k), timeout=10)
+            if not c or c.get("deleted") or c.get("dead"):
+                return ""
+            return _strip_html(c.get("text") or "")
+        except Exception:
+            return ""
+
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        texts = [x for x in ex.map(one, kids) if len(x) > 50]
+    if not texts:
+        return ""
+    texts.sort(key=len, reverse=True)
+    return " ".join(texts[:3])[:900]
+
+
 def cut_sentences(text, n=3, limit=160):
     """只留前 n 句，最多 limit 字。"""
     text = re.sub(r"\s+", " ", text).strip()
@@ -126,6 +237,26 @@ def cut_sentences(text, n=3, limit=160):
     return out
 
 
+def title_fallback(title, url, zh_title):
+    """最后一层：按标题类型生成一句人话，绝不返回空。"""
+    host = ""
+    try:
+        host = re.sub(r"^www\.", "", url.split("/")[2])
+    except Exception:
+        pass
+    t = (title or "").strip()
+    tl = t.lower()
+    if tl.startswith("show hn"):
+        return "有人做了个新东西发到 HN 上求反馈：%s" % zh_title
+    if tl.startswith("ask hn"):
+        return "HN 上有人在问：%s" % zh_title
+    if "launch" in tl or "launched" in tl:
+        return "有人在 HN 上宣布发布：%s" % zh_title
+    if host:
+        return "这条在讨论：%s（原文来自 %s）" % (zh_title, host)
+    return "这条在讨论：%s" % zh_title
+
+
 def fetch_top(limit=8):
     ids = get_json("%s/topstories.json" % HN)[:40]
 
@@ -135,6 +266,7 @@ def fetch_top(limit=8):
             if not it or it.get("type") != "story" or it.get("dead") or it.get("deleted"):
                 return None
             return {
+                "id": i,
                 "title": html.unescape(it.get("title") or ""),
                 "score": it.get("score") or 0,
                 "comments": it.get("descendants") or 0,
@@ -150,19 +282,28 @@ def fetch_top(limit=8):
     return items[:limit]
 
 
-def build_brief(it):
-    """一条的白话简介：优先原文正文，其次 HN 自述，最后只翻标题。"""
+def build_brief(it, zh_title=""):
+    """一条的白话简介。顺序：原文正文 → jina → HN评论 → 标题兜底。永不返回空。"""
+    # 1) HN 自述 + 原文正文
     raw = ""
     if it.get("selftext"):
-        raw = html.unescape(re.sub(r"(?s)<[^>]+>", " ", it["selftext"]))
+        raw = _strip_html(it["selftext"])
     if len(raw) < 120:
         raw = page_text(it["url"])
-    if len(raw) >= 80:
+    if len(raw) >= 80 and not is_junk(raw):
         zh = translate(raw)
         s = cut_sentences(zh, n=3, limit=170)
         if s and not s.startswith("http"):
             return s
-    return ""
+    # 2) HN 评论区
+    c = hn_comments_text(it.get("id")) if it.get("id") else ""
+    if len(c) >= 60:
+        zh = translate(c)
+        s = cut_sentences(zh, n=3, limit=170)
+        if s and not s.startswith("http"):
+            return "老外讨论：" + s
+    # 3) 标题兜底
+    return title_fallback(it.get("title", ""), it.get("url", ""), zh_title or translate(it.get("title", "")))
 
 
 def main():
@@ -185,9 +326,11 @@ def main():
         print("没抓到条目")
         return 1
 
+    zh_titles = [translate(it["title"]) for it in items]
+
     # 简介并行生成
     with ThreadPoolExecutor(max_workers=8) as ex:
-        briefs = list(ex.map(build_brief, items))
+        briefs = list(ex.map(lambda p: build_brief(p[0], p[1]), zip(items, zh_titles)))
 
     lines = [
         "**❓ 这是什么**：国外技术圈（Hacker News）今天最热的话题，看老外在关心什么、顺便找选题。",
@@ -195,13 +338,9 @@ def main():
         "———",
         "",
     ]
-    for i, (it, brief) in enumerate(zip(items, briefs), 1):
-        zh = translate(it["title"])
+    for i, (it, brief, zh) in enumerate(zip(items, briefs, zh_titles), 1):
         lines.append("**%d. %s**" % (i, zh))
-        if brief:
-            lines.append("💡 这啥意思：%s" % brief)
-        else:
-            lines.append("💡 这啥意思：这条没抓到正文，点下面链接看原文。")
+        lines.append("💡 这啥意思：%s" % brief)
         if zh.strip() != it["title"].strip():
             lines.append("原文：%s" % it["title"])
         lines.append("🔥 %s 分 · %s 条讨论" % (format(it["score"], ","), format(it["comments"], ",")))
@@ -233,7 +372,7 @@ def main():
                 json.dump({"date": today, "count": len(items)}, f, ensure_ascii=False)
         except Exception:
             pass
-        print("推送完成：%d 条（其中 %d 条带简介）" % (len(items), sum(1 for b in briefs if b)))
+        print("推送完成：%d 条" % len(items))
         return 0
     return 1
 
