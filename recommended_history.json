@@ -1,13 +1,5 @@
 [
   {
-    "name": "cursor/plugins",
-    "date": "2026-11-24"
-  },
-  {
-    "name": "mvanhorn/last30days-skill",
-    "date": "2026-11-24"
-  },
-  {
     "name": "HKUDS/CLI-Anything",
     "date": "2026-11-25"
   },
@@ -26,5 +18,13 @@
   {
     "name": "nginx/nginx",
     "date": "2026-11-26"
+  },
+  {
+    "name": "cursor/plugins",
+    "date": "2026-12-01"
+  },
+  {
+    "name": "mvanhorn/last30days-skill",
+    "date": "2026-12-01"
   }
 ]
