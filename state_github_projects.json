@@ -1,19 +1,33 @@
 {
   "projects": [
     {
-      "name": "mvanhorn/last30days-skill",
-      "stars": 78910,
-      "lang": "Python",
-      "description": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
-      "url": "https://github.com/mvanhorn/last30days-skill"
+      "name": "firecrawl/firecrawl",
+      "stars": 215588,
+      "lang": "TypeScript",
+      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "url": "https://github.com/firecrawl/firecrawl"
     },
     {
-      "name": "cursor/plugins",
-      "stars": 20843,
-      "lang": "TypeScript",
-      "description": "Cursor plugin specification and official plugins",
-      "url": "https://github.com/cursor/plugins"
+      "name": "jingyaogong/minimind",
+      "stars": 74934,
+      "lang": "Python",
+      "description": "🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.",
+      "url": "https://github.com/jingyaogong/minimind"
+    },
+    {
+      "name": "openvinotoolkit/openvino",
+      "stars": 13635,
+      "lang": "C++",
+      "description": "OpenVINO™ is an open source toolkit for optimizing and deploying AI inference",
+      "url": "https://github.com/openvinotoolkit/openvino"
+    },
+    {
+      "name": "nginx/nginx",
+      "stars": 34269,
+      "lang": "C",
+      "description": "The official NGINX Open Source repository.",
+      "url": "https://github.com/nginx/nginx"
     }
   ],
-  "date": "2026-12-01"
+  "date": "2026-12-03"
 }
