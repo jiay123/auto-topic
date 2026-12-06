@@ -1,33 +1,19 @@
 {
   "projects": [
     {
-      "name": "Alishahryar1/free-claude-code",
-      "stars": 76943,
-      "lang": "Python",
-      "description": "Use Claude Code, Codex, Antigravity, VSCode, Pi, and OpenCode (and 6 other harnesses) for free (1.3B+ free tokens) from your terminal, app, IDE, or phone, and now from the browser with native browser sessions (multi-harness + multi-model) like OpenClaw (voice supported + ToS friendly)",
-      "url": "https://github.com/Alishahryar1/free-claude-code"
-    },
-    {
-      "name": "jundot/omlx",
-      "stars": 24342,
-      "lang": "Python",
-      "description": "LLM inference server with continuous batching &amp; SSD caching for Apple Silicon — managed from the macOS menu bar",
-      "url": "https://github.com/jundot/omlx"
-    },
-    {
-      "name": "thesysdev/openui",
-      "stars": 17782,
+      "name": "ChromeDevTools/chrome-devtools-mcp",
+      "stars": 61202,
       "lang": "TypeScript",
-      "description": "The Open Standard for Generative UI",
-      "url": "https://github.com/thesysdev/openui"
+      "description": "Chrome DevTools for coding agents",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
     },
     {
-      "name": "bitcoin/bitcoin",
-      "stars": 91194,
-      "lang": "C++",
-      "description": "Bitcoin Core integration/staging tree",
-      "url": "https://github.com/bitcoin/bitcoin"
+      "name": "andrewyng/openworker",
+      "stars": 21115,
+      "lang": "Python",
+      "description": "",
+      "url": "https://github.com/andrewyng/openworker"
     }
   ],
-  "date": "2026-12-05"
+  "date": "2026-12-06"
 }

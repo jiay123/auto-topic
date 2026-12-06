@@ -42,5 +42,13 @@
   {
     "name": "thesysdev/openui",
     "date": "2026-12-05"
+  },
+  {
+    "name": "ChromeDevTools/chrome-devtools-mcp",
+    "date": "2026-12-06"
+  },
+  {
+    "name": "andrewyng/openworker",
+    "date": "2026-12-06"
   }
 ]
