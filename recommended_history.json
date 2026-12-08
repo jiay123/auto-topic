@@ -1,13 +1,5 @@
 [
   {
-    "name": "cursor/plugins",
-    "date": "2026-12-01"
-  },
-  {
-    "name": "mvanhorn/last30days-skill",
-    "date": "2026-12-01"
-  },
-  {
     "name": "jingyaogong/minimind",
     "date": "2026-12-03"
   },
@@ -62,5 +54,21 @@
   {
     "name": "lukasz-madon/awesome-remote-job",
     "date": "2026-12-07"
+  },
+  {
+    "name": "elastic/elasticsearch",
+    "date": "2026-12-08"
+  },
+  {
+    "name": "ruvnet/ruflo",
+    "date": "2026-12-08"
+  },
+  {
+    "name": "helm/helm",
+    "date": "2026-12-08"
+  },
+  {
+    "name": "fluxcd/flux2",
+    "date": "2026-12-08"
   }
 ]
