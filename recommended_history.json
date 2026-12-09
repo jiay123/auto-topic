@@ -70,5 +70,13 @@
   {
     "name": "fluxcd/flux2",
     "date": "2026-12-08"
+  },
+  {
+    "name": "langbot-app/LangBot",
+    "date": "2026-12-09"
+  },
+  {
+    "name": "rancher/rancher",
+    "date": "2026-12-09"
   }
 ]
