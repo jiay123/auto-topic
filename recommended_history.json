@@ -1,21 +1,5 @@
 [
   {
-    "name": "jingyaogong/minimind",
-    "date": "2026-12-03"
-  },
-  {
-    "name": "nginx/nginx",
-    "date": "2026-12-03"
-  },
-  {
-    "name": "openvinotoolkit/openvino",
-    "date": "2026-12-03"
-  },
-  {
-    "name": "firecrawl/firecrawl",
-    "date": "2026-12-03"
-  },
-  {
     "name": "HKUDS/CLI-Anything",
     "date": "2026-12-04"
   },
@@ -78,5 +62,21 @@
   {
     "name": "rancher/rancher",
     "date": "2026-12-09"
+  },
+  {
+    "name": "XiaomingX/ai-money-maker-handbook",
+    "date": "2026-12-10"
+  },
+  {
+    "name": "NousResearch/hermes-agent",
+    "date": "2026-12-10"
+  },
+  {
+    "name": "koala73/worldmonitor",
+    "date": "2026-12-10"
+  },
+  {
+    "name": "MiniMax-AI/minimax-code",
+    "date": "2026-12-10"
   }
 ]

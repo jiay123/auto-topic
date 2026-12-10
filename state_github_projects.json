@@ -1,19 +1,33 @@
 {
   "projects": [
     {
-      "name": "langbot-app/LangBot",
-      "stars": 20483,
-      "lang": "Python",
-      "description": "Production-grade platform for building agentic IM bots - 生产级多平台智能机器人开发平台/ Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, deerflow",
-      "url": "https://github.com/langbot-app/LangBot"
+      "name": "koala73/worldmonitor",
+      "stars": 92196,
+      "lang": "TypeScript",
+      "description": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
+      "url": "https://github.com/koala73/worldmonitor"
     },
     {
-      "name": "rancher/rancher",
-      "stars": 26344,
-      "lang": "Go",
-      "description": "Complete container management platform",
-      "url": "https://github.com/rancher/rancher"
+      "name": "NousResearch/hermes-agent",
+      "stars": 270146,
+      "lang": "Python",
+      "description": "The agent that grows with you",
+      "url": "https://github.com/NousResearch/hermes-agent"
+    },
+    {
+      "name": "MiniMax-AI/minimax-code",
+      "stars": 2937,
+      "lang": "TypeScript",
+      "description": "MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints",
+      "url": "https://github.com/MiniMax-AI/minimax-code"
+    },
+    {
+      "name": "XiaomingX/ai-money-maker-handbook",
+      "stars": 10864,
+      "lang": "CSS",
+      "description": "ai副业赚钱大集合，教你如何利用ai做一些副业项目，赚取更多额外收益。The Ultimate Guide to Making Money with AI Side Hustles: Learn how to leverage AI for some cool side gigs and rake in some extra cash. Check out the English version for more insights.",
+      "url": "https://github.com/XiaomingX/ai-money-maker-handbook"
     }
   ],
-  "date": "2026-12-09"
+  "date": "2026-12-10"
 }
