@@ -1,9 +1,5 @@
 [
   {
-    "name": "HKUDS/CLI-Anything",
-    "date": "2026-12-04"
-  },
-  {
     "name": "Alishahryar1/free-claude-code",
     "date": "2026-12-05"
   },
@@ -78,5 +74,9 @@
   {
     "name": "MiniMax-AI/minimax-code",
     "date": "2026-12-10"
+  },
+  {
+    "name": "MervinPraison/PraisonAI",
+    "date": "2026-12-11"
   }
 ]

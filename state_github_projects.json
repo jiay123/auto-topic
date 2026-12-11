@@ -1,33 +1,12 @@
 {
   "projects": [
     {
-      "name": "koala73/worldmonitor",
-      "stars": 92196,
-      "lang": "TypeScript",
-      "description": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
-      "url": "https://github.com/koala73/worldmonitor"
-    },
-    {
-      "name": "NousResearch/hermes-agent",
-      "stars": 270146,
+      "name": "MervinPraison/PraisonAI",
+      "stars": 10022,
       "lang": "Python",
-      "description": "The agent that grows with you",
-      "url": "https://github.com/NousResearch/hermes-agent"
-    },
-    {
-      "name": "MiniMax-AI/minimax-code",
-      "stars": 2937,
-      "lang": "TypeScript",
-      "description": "MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints",
-      "url": "https://github.com/MiniMax-AI/minimax-code"
-    },
-    {
-      "name": "XiaomingX/ai-money-maker-handbook",
-      "stars": 10864,
-      "lang": "CSS",
-      "description": "ai副业赚钱大集合，教你如何利用ai做一些副业项目，赚取更多额外收益。The Ultimate Guide to Making Money with AI Side Hustles: Learn how to leverage AI for some cool side gigs and rake in some extra cash. Check out the English version for more insights.",
-      "url": "https://github.com/XiaomingX/ai-money-maker-handbook"
+      "description": "Private AI agents for highly regulated teams, and for anyone who wants AI on their own computer. Open-source Python agent framework that runs fully offline.",
+      "url": "https://github.com/MervinPraison/PraisonAI"
     }
   ],
-  "date": "2026-12-10"
+  "date": "2026-12-11"
 }
