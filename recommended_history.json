@@ -1,21 +1,5 @@
 [
   {
-    "name": "Alishahryar1/free-claude-code",
-    "date": "2026-12-05"
-  },
-  {
-    "name": "jundot/omlx",
-    "date": "2026-12-05"
-  },
-  {
-    "name": "bitcoin/bitcoin",
-    "date": "2026-12-05"
-  },
-  {
-    "name": "thesysdev/openui",
-    "date": "2026-12-05"
-  },
-  {
     "name": "ChromeDevTools/chrome-devtools-mcp",
     "date": "2026-12-06"
   },
@@ -78,5 +62,17 @@
   {
     "name": "MervinPraison/PraisonAI",
     "date": "2026-12-11"
+  },
+  {
+    "name": "PathOfBuildingCommunity/PathOfBuilding-PoE2",
+    "date": "2026-12-12"
+  },
+  {
+    "name": "CopilotKit/OpenBot",
+    "date": "2026-12-12"
+  },
+  {
+    "name": "cloudflare/security-audit-skill",
+    "date": "2026-12-12"
   }
 ]

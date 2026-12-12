@@ -1,12 +1,26 @@
 {
   "projects": [
     {
-      "name": "MervinPraison/PraisonAI",
-      "stars": 10022,
-      "lang": "Python",
-      "description": "Private AI agents for highly regulated teams, and for anyone who wants AI on their own computer. Open-source Python agent framework that runs fully offline.",
-      "url": "https://github.com/MervinPraison/PraisonAI"
+      "name": "CopilotKit/OpenBot",
+      "stars": 15469,
+      "lang": "TypeScript",
+      "description": "The open, self-hostable alternative to closed AI bots. Production-ready, fully customizable, and plugs into every stack: any agent, any model, any tool.",
+      "url": "https://github.com/CopilotKit/OpenBot"
+    },
+    {
+      "name": "cloudflare/security-audit-skill",
+      "stars": 86167,
+      "lang": "JavaScript",
+      "description": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings",
+      "url": "https://github.com/cloudflare/security-audit-skill"
+    },
+    {
+      "name": "PathOfBuildingCommunity/PathOfBuilding-PoE2",
+      "stars": 2177,
+      "lang": "Lua",
+      "description": "",
+      "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2"
     }
   ],
-  "date": "2026-12-11"
+  "date": "2026-12-12"
 }
