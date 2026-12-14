@@ -1,25 +1,5 @@
 [
   {
-    "name": "ChromeDevTools/chrome-devtools-mcp",
-    "date": "2026-12-06"
-  },
-  {
-    "name": "andrewyng/openworker",
-    "date": "2026-12-06"
-  },
-  {
-    "name": "magnitudedev/magnitude",
-    "date": "2026-12-07"
-  },
-  {
-    "name": "RinDig/icm-architect",
-    "date": "2026-12-07"
-  },
-  {
-    "name": "lukasz-madon/awesome-remote-job",
-    "date": "2026-12-07"
-  },
-  {
     "name": "elastic/elasticsearch",
     "date": "2026-12-08"
   },
@@ -74,5 +54,25 @@
   {
     "name": "cloudflare/security-audit-skill",
     "date": "2026-12-12"
+  },
+  {
+    "name": "twobirdsfly/Hentai-Park",
+    "date": "2026-12-14"
+  },
+  {
+    "name": "KeygraphHQ/shannon",
+    "date": "2026-12-14"
+  },
+  {
+    "name": "Alishahryar1/free-claude-code",
+    "date": "2026-12-14"
+  },
+  {
+    "name": "openai/skills",
+    "date": "2026-12-14"
+  },
+  {
+    "name": "heygen-com/hyperframes",
+    "date": "2026-12-14"
   }
 ]
