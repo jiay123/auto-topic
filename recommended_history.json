@@ -1,29 +1,5 @@
 [
   {
-    "name": "elastic/elasticsearch",
-    "date": "2026-12-08"
-  },
-  {
-    "name": "ruvnet/ruflo",
-    "date": "2026-12-08"
-  },
-  {
-    "name": "helm/helm",
-    "date": "2026-12-08"
-  },
-  {
-    "name": "fluxcd/flux2",
-    "date": "2026-12-08"
-  },
-  {
-    "name": "langbot-app/LangBot",
-    "date": "2026-12-09"
-  },
-  {
-    "name": "rancher/rancher",
-    "date": "2026-12-09"
-  },
-  {
     "name": "XiaomingX/ai-money-maker-handbook",
     "date": "2026-12-10"
   },
@@ -74,5 +50,21 @@
   {
     "name": "heygen-com/hyperframes",
     "date": "2026-12-14"
+  },
+  {
+    "name": "horizon-rust/horizon",
+    "date": "2026-12-16"
+  },
+  {
+    "name": "danieldaeschle/rusty-teams",
+    "date": "2026-12-16"
+  },
+  {
+    "name": "BitterSecurity/Decepticon",
+    "date": "2026-12-16"
+  },
+  {
+    "name": "shiyu-coder/Kronos",
+    "date": "2026-12-16"
   }
 ]
