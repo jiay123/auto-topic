@@ -1,33 +1,33 @@
 {
   "projects": [
     {
-      "name": "BitterSecurity/Decepticon",
-      "stars": 16070,
+      "name": "openai/plugins",
+      "stars": 10682,
+      "lang": "JavaScript",
+      "description": "OpenAI Plugins",
+      "url": "https://github.com/openai/plugins"
+    },
+    {
+      "name": "shanraisshan/claude-code-best-practice",
+      "stars": 71896,
+      "lang": "HTML",
+      "description": "from vibe coding to agentic engineering - practice makes claude perfect",
+      "url": "https://github.com/shanraisshan/claude-code-best-practice"
+    },
+    {
+      "name": "aquasecurity/trivy",
+      "stars": 40657,
+      "lang": "Go",
+      "description": "Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more",
+      "url": "https://github.com/aquasecurity/trivy"
+    },
+    {
+      "name": "commaai/openpilot",
+      "stars": 64918,
       "lang": "Python",
-      "description": "Autonomous Hacking Agent for Red Team",
-      "url": "https://github.com/BitterSecurity/Decepticon"
-    },
-    {
-      "name": "danieldaeschle/rusty-teams",
-      "stars": 1876,
-      "lang": "Rust",
-      "description": "A fast, native Microsoft Teams chat client.",
-      "url": "https://github.com/danieldaeschle/rusty-teams"
-    },
-    {
-      "name": "shiyu-coder/Kronos",
-      "stars": 49453,
-      "lang": "Python",
-      "description": "Kronos: A Foundation Model for the Language of Financial Markets",
-      "url": "https://github.com/shiyu-coder/Kronos"
-    },
-    {
-      "name": "horizon-rust/horizon",
-      "stars": 14002,
-      "lang": "Rust",
-      "description": "Minecraft 26.3 rewritten in Rust.",
-      "url": "https://github.com/horizon-rust/horizon"
+      "description": "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.",
+      "url": "https://github.com/commaai/openpilot"
     }
   ],
-  "date": "2026-12-16"
+  "date": "2026-12-17"
 }

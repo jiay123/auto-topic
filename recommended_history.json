@@ -1,21 +1,5 @@
 [
   {
-    "name": "XiaomingX/ai-money-maker-handbook",
-    "date": "2026-12-10"
-  },
-  {
-    "name": "NousResearch/hermes-agent",
-    "date": "2026-12-10"
-  },
-  {
-    "name": "koala73/worldmonitor",
-    "date": "2026-12-10"
-  },
-  {
-    "name": "MiniMax-AI/minimax-code",
-    "date": "2026-12-10"
-  },
-  {
     "name": "MervinPraison/PraisonAI",
     "date": "2026-12-11"
   },
@@ -66,5 +50,21 @@
   {
     "name": "shiyu-coder/Kronos",
     "date": "2026-12-16"
+  },
+  {
+    "name": "openai/plugins",
+    "date": "2026-12-17"
+  },
+  {
+    "name": "commaai/openpilot",
+    "date": "2026-12-17"
+  },
+  {
+    "name": "aquasecurity/trivy",
+    "date": "2026-12-17"
+  },
+  {
+    "name": "shanraisshan/claude-code-best-practice",
+    "date": "2026-12-17"
   }
 ]
