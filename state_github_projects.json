@@ -1,33 +1,26 @@
 {
   "projects": [
     {
-      "name": "openai/plugins",
-      "stars": 10682,
-      "lang": "JavaScript",
-      "description": "OpenAI Plugins",
-      "url": "https://github.com/openai/plugins"
-    },
-    {
-      "name": "shanraisshan/claude-code-best-practice",
-      "stars": 71896,
-      "lang": "HTML",
-      "description": "from vibe coding to agentic engineering - practice makes claude perfect",
-      "url": "https://github.com/shanraisshan/claude-code-best-practice"
-    },
-    {
-      "name": "aquasecurity/trivy",
-      "stars": 40657,
-      "lang": "Go",
-      "description": "Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more",
-      "url": "https://github.com/aquasecurity/trivy"
-    },
-    {
-      "name": "commaai/openpilot",
-      "stars": 64918,
+      "name": "google-gemini/gemini-skills",
+      "stars": 6313,
       "lang": "Python",
-      "description": "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.",
-      "url": "https://github.com/commaai/openpilot"
+      "description": "Skills for the Gemini API, SDK and model/agent interactions",
+      "url": "https://github.com/google-gemini/gemini-skills"
+    },
+    {
+      "name": "unitycatalog/unitycatalog",
+      "stars": 3787,
+      "lang": "Java",
+      "description": "Open, Multi-modal Catalog for Data &amp; AI",
+      "url": "https://github.com/unitycatalog/unitycatalog"
+    },
+    {
+      "name": "php/php-src",
+      "stars": 41931,
+      "lang": "C",
+      "description": "The PHP Interpreter",
+      "url": "https://github.com/php/php-src"
     }
   ],
-  "date": "2026-12-17"
+  "date": "2026-12-18"
 }

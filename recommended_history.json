@@ -1,9 +1,5 @@
 [
   {
-    "name": "MervinPraison/PraisonAI",
-    "date": "2026-12-11"
-  },
-  {
     "name": "PathOfBuildingCommunity/PathOfBuilding-PoE2",
     "date": "2026-12-12"
   },
@@ -66,5 +62,17 @@
   {
     "name": "shanraisshan/claude-code-best-practice",
     "date": "2026-12-17"
+  },
+  {
+    "name": "unitycatalog/unitycatalog",
+    "date": "2026-12-18"
+  },
+  {
+    "name": "google-gemini/gemini-skills",
+    "date": "2026-12-18"
+  },
+  {
+    "name": "php/php-src",
+    "date": "2026-12-18"
   }
 ]
