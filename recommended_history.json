@@ -62,5 +62,21 @@
   {
     "name": "php/php-src",
     "date": "2026-12-18"
+  },
+  {
+    "name": "google/GNM",
+    "date": "2026-12-20"
+  },
+  {
+    "name": "NVIDIA/physicsnemo",
+    "date": "2026-12-20"
+  },
+  {
+    "name": "0x4m4/hexstrike-ai",
+    "date": "2026-12-20"
+  },
+  {
+    "name": "antirez/ds4",
+    "date": "2026-12-20"
   }
 ]

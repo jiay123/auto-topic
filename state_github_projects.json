@@ -1,4 +1,33 @@
 {
-  "projects": [],
-  "date": "2026-12-19"
+  "projects": [
+    {
+      "name": "0x4m4/hexstrike-ai",
+      "stars": 15984,
+      "lang": "Python",
+      "description": "HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation, and security research. Seamlessly bridge LLMs with real-world offensive security capabilities.",
+      "url": "https://github.com/0x4m4/hexstrike-ai"
+    },
+    {
+      "name": "NVIDIA/physicsnemo",
+      "stars": 4246,
+      "lang": "Python",
+      "description": "PhysicsNeMo is an open-source framework for researching, implementing, training, and deploying state-of-the-art Physics-AI models",
+      "url": "https://github.com/NVIDIA/physicsnemo"
+    },
+    {
+      "name": "antirez/ds4",
+      "stars": 24940,
+      "lang": "C",
+      "description": "DeepSeek 4 Flash and PRO local inference engine for Metal, CUDA and ROCm",
+      "url": "https://github.com/antirez/ds4"
+    },
+    {
+      "name": "google/GNM",
+      "stars": 3471,
+      "lang": "Python",
+      "description": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
+      "url": "https://github.com/google/GNM"
+    }
+  ],
+  "date": "2026-12-20"
 }
