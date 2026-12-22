@@ -1,26 +1,33 @@
 {
   "projects": [
     {
-      "name": "NVIDIA/garak",
-      "stars": 11268,
+      "name": "NVIDIA/NOCA",
+      "stars": 7264,
       "lang": "Python",
-      "description": "the LLM vulnerability scanner",
-      "url": "https://github.com/NVIDIA/garak"
+      "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
+      "url": "https://github.com/NVIDIA/NOCA"
     },
     {
-      "name": "HKUDS/Vibe-Trading",
-      "stars": 41304,
+      "name": "kalil0321/reverse-api-engineer",
+      "stars": 6997,
       "lang": "Python",
-      "description": "\"Vibe-Trading: Your Personal Trading Agent\"",
-      "url": "https://github.com/HKUDS/Vibe-Trading"
+      "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+      "url": "https://github.com/kalil0321/reverse-api-engineer"
     },
     {
-      "name": "openhackai/OpenHack",
-      "stars": 3567,
-      "lang": "TypeScript",
-      "description": "The #1 Open Source Pentest Harness",
-      "url": "https://github.com/openhackai/OpenHack"
+      "name": "deepseek-ai/3FS",
+      "stars": 11915,
+      "lang": "C++",
+      "description": "A high-performance distributed file system designed to address the challenges of AI training and inference workloads.",
+      "url": "https://github.com/deepseek-ai/3FS"
+    },
+    {
+      "name": "google-research/harness2",
+      "stars": 31990,
+      "lang": "Python",
+      "description": "",
+      "url": "https://github.com/google-research/harness2"
     }
   ],
-  "date": "2026-12-21"
+  "date": "2026-12-22"
 }
