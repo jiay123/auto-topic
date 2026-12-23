@@ -1,33 +1,12 @@
 {
   "projects": [
     {
-      "name": "NVIDIA/NOCA",
-      "stars": 7264,
+      "name": "google/skills",
+      "stars": 26963,
       "lang": "Python",
-      "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
-      "url": "https://github.com/NVIDIA/NOCA"
-    },
-    {
-      "name": "kalil0321/reverse-api-engineer",
-      "stars": 6997,
-      "lang": "Python",
-      "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
-      "url": "https://github.com/kalil0321/reverse-api-engineer"
-    },
-    {
-      "name": "deepseek-ai/3FS",
-      "stars": 11915,
-      "lang": "C++",
-      "description": "A high-performance distributed file system designed to address the challenges of AI training and inference workloads.",
-      "url": "https://github.com/deepseek-ai/3FS"
-    },
-    {
-      "name": "google-research/harness2",
-      "stars": 31990,
-      "lang": "Python",
-      "description": "",
-      "url": "https://github.com/google-research/harness2"
+      "description": "Agent Skills for Google products and technologies",
+      "url": "https://github.com/google/skills"
     }
   ],
-  "date": "2026-12-22"
+  "date": "2026-12-23"
 }
