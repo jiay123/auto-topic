@@ -1,12 +1,33 @@
 {
   "projects": [
     {
-      "name": "google/skills",
-      "stars": 26963,
+      "name": "stablyai/orca",
+      "stars": 209722,
+      "lang": "TypeScript",
+      "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+      "url": "https://github.com/stablyai/orca"
+    },
+    {
+      "name": "alibaba/open-code-review",
+      "stars": 60635,
+      "lang": "Go",
+      "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI &amp; Anthropic compatible.",
+      "url": "https://github.com/alibaba/open-code-review"
+    },
+    {
+      "name": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "stars": 169175,
       "lang": "Python",
-      "description": "Agent Skills for Google products and technologies",
-      "url": "https://github.com/google/skills"
+      "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+    },
+    {
+      "name": "google-gemini/demolab",
+      "stars": 8948,
+      "lang": "JavaScript",
+      "description": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
+      "url": "https://github.com/google-gemini/demolab"
     }
   ],
-  "date": "2026-12-23"
+  "date": "2026-12-24"
 }
