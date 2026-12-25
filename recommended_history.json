@@ -1,17 +1,5 @@
 [
   {
-    "name": "unitycatalog/unitycatalog",
-    "date": "2026-12-18"
-  },
-  {
-    "name": "google-gemini/gemini-skills",
-    "date": "2026-12-18"
-  },
-  {
-    "name": "php/php-src",
-    "date": "2026-12-18"
-  },
-  {
     "name": "google/GNM",
     "date": "2026-12-20"
   },
@@ -74,5 +62,21 @@
   {
     "name": "google-gemini/demolab",
     "date": "2026-12-24"
+  },
+  {
+    "name": "ccch1mneyyy/dsh-TUI",
+    "date": "2026-12-25"
+  },
+  {
+    "name": "Gamer92000/echo-dot-assist",
+    "date": "2026-12-25"
+  },
+  {
+    "name": "Thysrael/Horizon",
+    "date": "2026-12-25"
+  },
+  {
+    "name": "ccch1mneyyy/dsh-Go",
+    "date": "2026-12-25"
   }
 ]
