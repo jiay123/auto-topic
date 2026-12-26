@@ -1,33 +1,40 @@
 {
   "projects": [
     {
-      "name": "ccch1mneyyy/dsh-Go",
-      "stars": 76471,
-      "lang": "Dart",
-      "description": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。",
-      "url": "https://github.com/ccch1mneyyy/dsh-Go"
-    },
-    {
-      "name": "Thysrael/Horizon",
-      "stars": 17494,
+      "name": "future-agi/future-agi",
+      "stars": 6109,
       "lang": "Python",
-      "description": "📡 Your own AI-powered news radar. Generates daily briefings in English &amp; Chinese. | 用 AI 构建你专属的新闻雷达",
-      "url": "https://github.com/Thysrael/Horizon"
+      "description": "Open-source, end-to-end platform for evaluating, observing, and improving LLM and AI agent applications. Tracing · Evals · Simulations · Datasets · Gateway · Guardrails. Self-hostable. Apache 2.0.",
+      "url": "https://github.com/future-agi/future-agi"
     },
     {
-      "name": "ccch1mneyyy/dsh-TUI",
-      "stars": 9498,
+      "name": "anthropics/claude-code-action",
+      "stars": 10842,
       "lang": "TypeScript",
-      "description": "DSH's officially top-recommended TUI plugin — high performance, low overhead, cute pixel whale, smooth mouse interaction. One-command install via npm. / DSH 官方首推的 TUI 插件，高性能低占用，可爱像素鲸鱼，流畅鼠标交互，npm 一键安装",
-      "url": "https://github.com/ccch1mneyyy/dsh-TUI"
+      "description": "",
+      "url": "https://github.com/anthropics/claude-code-action"
     },
     {
-      "name": "Gamer92000/echo-dot-assist",
-      "stars": 3520,
-      "lang": "C",
-      "description": "Turn Amazon Echos (Echo Dot 3, Echo Dot 2, Echo 2) into local Home Assistant voice satellites. Keeps Amazon's mic processing and wake word engine, replaces Alexa with a small C daemon speaking ESPHome or Wyoming. Multiroom music via Music Assistant, Bluetooth speaker and proxy, no cloud.",
-      "url": "https://github.com/Gamer92000/echo-dot-assist"
+      "name": "0x0funky/agent-sprite-forge",
+      "stars": 7675,
+      "lang": "Python",
+      "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+      "url": "https://github.com/0x0funky/agent-sprite-forge"
+    },
+    {
+      "name": "google/or-tools",
+      "stars": 15012,
+      "lang": "C++",
+      "description": "Google's Operations Research tools:",
+      "url": "https://github.com/google/or-tools"
+    },
+    {
+      "name": "thesysdev/openui",
+      "stars": 26385,
+      "lang": "TypeScript",
+      "description": "The Open Standard for Generative UI",
+      "url": "https://github.com/thesysdev/openui"
     }
   ],
-  "date": "2026-12-25"
+  "date": "2026-12-26"
 }
