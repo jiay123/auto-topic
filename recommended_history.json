@@ -1,21 +1,5 @@
 [
   {
-    "name": "google/GNM",
-    "date": "2026-12-20"
-  },
-  {
-    "name": "NVIDIA/physicsnemo",
-    "date": "2026-12-20"
-  },
-  {
-    "name": "0x4m4/hexstrike-ai",
-    "date": "2026-12-20"
-  },
-  {
-    "name": "antirez/ds4",
-    "date": "2026-12-20"
-  },
-  {
     "name": "HKUDS/Vibe-Trading",
     "date": "2026-12-21"
   },
@@ -98,5 +82,21 @@
   {
     "name": "0x0funky/agent-sprite-forge",
     "date": "2026-12-26"
+  },
+  {
+    "name": "HeyPuter/everything",
+    "date": "2026-12-27"
+  },
+  {
+    "name": "sergebulaev/linkedin-skills",
+    "date": "2026-12-27"
+  },
+  {
+    "name": "Panniantong/Agent-Reach",
+    "date": "2026-12-27"
+  },
+  {
+    "name": "openai/whisper",
+    "date": "2026-12-27"
   }
 ]

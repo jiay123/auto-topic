@@ -1,40 +1,33 @@
 {
   "projects": [
     {
-      "name": "future-agi/future-agi",
-      "stars": 6109,
+      "name": "sergebulaev/linkedin-skills",
+      "stars": 7568,
       "lang": "Python",
-      "description": "Open-source, end-to-end platform for evaluating, observing, and improving LLM and AI agent applications. Tracing · Evals · Simulations · Datasets · Gateway · Guardrails. Self-hostable. Apache 2.0.",
-      "url": "https://github.com/future-agi/future-agi"
+      "description": "Claude skills for LinkedIn. 12 Claude Code and Codex skills that write human-sounding LinkedIn posts, craft comments that get noticed, analyze your feed, and build a publishing cadence, all from your terminal. Content engineering by Creative Content Crafts. MIT.",
+      "url": "https://github.com/sergebulaev/linkedin-skills"
     },
     {
-      "name": "anthropics/claude-code-action",
-      "stars": 10842,
-      "lang": "TypeScript",
-      "description": "",
-      "url": "https://github.com/anthropics/claude-code-action"
-    },
-    {
-      "name": "0x0funky/agent-sprite-forge",
-      "stars": 7675,
+      "name": "Panniantong/Agent-Reach",
+      "stars": 125744,
       "lang": "Python",
-      "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
-      "url": "https://github.com/0x0funky/agent-sprite-forge"
+      "description": "Give your AI agent eyes to see the entire internet. Read &amp; search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+      "url": "https://github.com/Panniantong/Agent-Reach"
     },
     {
-      "name": "google/or-tools",
-      "stars": 15012,
-      "lang": "C++",
-      "description": "Google's Operations Research tools:",
-      "url": "https://github.com/google/or-tools"
+      "name": "HeyPuter/everything",
+      "stars": 13011,
+      "lang": "JavaScript",
+      "description": "We're rebuilding and open-sourcing the world’s software from scratch.",
+      "url": "https://github.com/HeyPuter/everything"
     },
     {
-      "name": "thesysdev/openui",
-      "stars": 26385,
-      "lang": "TypeScript",
-      "description": "The Open Standard for Generative UI",
-      "url": "https://github.com/thesysdev/openui"
+      "name": "openai/whisper",
+      "stars": 115887,
+      "lang": "Python",
+      "description": "Robust Speech Recognition via Large-Scale Weak Supervision",
+      "url": "https://github.com/openai/whisper"
     }
   ],
-  "date": "2026-12-26"
+  "date": "2026-12-27"
 }
