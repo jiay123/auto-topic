@@ -1,17 +1,5 @@
 [
   {
-    "name": "HKUDS/Vibe-Trading",
-    "date": "2026-12-21"
-  },
-  {
-    "name": "openhackai/OpenHack",
-    "date": "2026-12-21"
-  },
-  {
-    "name": "NVIDIA/garak",
-    "date": "2026-12-21"
-  },
-  {
     "name": "kalil0321/reverse-api-engineer",
     "date": "2026-12-22"
   },
@@ -98,5 +86,13 @@
   {
     "name": "openai/whisper",
     "date": "2026-12-27"
+  },
+  {
+    "name": "NVIDIA/warp",
+    "date": "2026-12-28"
+  },
+  {
+    "name": "thisnick/agent-wechat",
+    "date": "2026-12-28"
   }
 ]

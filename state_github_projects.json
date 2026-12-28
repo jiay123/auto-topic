@@ -1,33 +1,19 @@
 {
   "projects": [
     {
-      "name": "sergebulaev/linkedin-skills",
-      "stars": 7568,
-      "lang": "Python",
-      "description": "Claude skills for LinkedIn. 12 Claude Code and Codex skills that write human-sounding LinkedIn posts, craft comments that get noticed, analyze your feed, and build a publishing cadence, all from your terminal. Content engineering by Creative Content Crafts. MIT.",
-      "url": "https://github.com/sergebulaev/linkedin-skills"
+      "name": "thisnick/agent-wechat",
+      "stars": 2998,
+      "lang": "Rust",
+      "description": "Open source WeChat client alternative for desktop, CLI, API &amp; AI agents (OpenClaw) · 开源微信客户端",
+      "url": "https://github.com/thisnick/agent-wechat"
     },
     {
-      "name": "Panniantong/Agent-Reach",
-      "stars": 125744,
+      "name": "NVIDIA/warp",
+      "stars": 8471,
       "lang": "Python",
-      "description": "Give your AI agent eyes to see the entire internet. Read &amp; search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
-      "url": "https://github.com/Panniantong/Agent-Reach"
-    },
-    {
-      "name": "HeyPuter/everything",
-      "stars": 13011,
-      "lang": "JavaScript",
-      "description": "We're rebuilding and open-sourcing the world’s software from scratch.",
-      "url": "https://github.com/HeyPuter/everything"
-    },
-    {
-      "name": "openai/whisper",
-      "stars": 115887,
-      "lang": "Python",
-      "description": "Robust Speech Recognition via Large-Scale Weak Supervision",
-      "url": "https://github.com/openai/whisper"
+      "description": "A Python framework for GPU-accelerated simulation, robotics, and machine learning.",
+      "url": "https://github.com/NVIDIA/warp"
     }
   ],
-  "date": "2026-12-27"
+  "date": "2026-12-28"
 }
