@@ -1,19 +1,19 @@
 {
   "projects": [
     {
-      "name": "thisnick/agent-wechat",
-      "stars": 2998,
-      "lang": "Rust",
-      "description": "Open source WeChat client alternative for desktop, CLI, API &amp; AI agents (OpenClaw) · 开源微信客户端",
-      "url": "https://github.com/thisnick/agent-wechat"
+      "name": "BitterSecurity/Decepticon",
+      "stars": 29421,
+      "lang": "Python",
+      "description": "Autonomous Hacking Agent for Red Team",
+      "url": "https://github.com/BitterSecurity/Decepticon"
     },
     {
-      "name": "NVIDIA/warp",
-      "stars": 8471,
-      "lang": "Python",
-      "description": "A Python framework for GPU-accelerated simulation, robotics, and machine learning.",
-      "url": "https://github.com/NVIDIA/warp"
+      "name": "shinyobjectz/raea",
+      "stars": 7148,
+      "lang": "TypeScript",
+      "description": "Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games as React and TypeScript, rendered on your own GPU. Rust + Bevy, macOS, Linux and Windows.",
+      "url": "https://github.com/shinyobjectz/raea"
     }
   ],
-  "date": "2026-12-28"
+  "date": "2026-12-29"
 }
