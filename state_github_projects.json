@@ -1,19 +1,26 @@
 {
   "projects": [
     {
-      "name": "BitterSecurity/Decepticon",
-      "stars": 29421,
+      "name": "OpenBMB/VoxCPM",
+      "stars": 46368,
       "lang": "Python",
-      "description": "Autonomous Hacking Agent for Red Team",
-      "url": "https://github.com/BitterSecurity/Decepticon"
+      "description": "VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning",
+      "url": "https://github.com/OpenBMB/VoxCPM"
     },
     {
-      "name": "shinyobjectz/raea",
-      "stars": 7148,
+      "name": "opendatalab/MinerU",
+      "stars": 89304,
+      "lang": "Python",
+      "description": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
+      "url": "https://github.com/opendatalab/MinerU"
+    },
+    {
+      "name": "cursor/plugins",
+      "stars": 31671,
       "lang": "TypeScript",
-      "description": "Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games as React and TypeScript, rendered on your own GPU. Rust + Bevy, macOS, Linux and Windows.",
-      "url": "https://github.com/shinyobjectz/raea"
+      "description": "Cursor plugin specification and official plugins",
+      "url": "https://github.com/cursor/plugins"
     }
   ],
-  "date": "2026-12-29"
+  "date": "2026-12-30"
 }

@@ -1,9 +1,5 @@
 [
   {
-    "name": "google/skills",
-    "date": "2026-12-23"
-  },
-  {
     "name": "nextlevelbuilder/ui-ux-pro-max-skill",
     "date": "2026-12-24"
   },
@@ -86,5 +82,17 @@
   {
     "name": "shinyobjectz/raea",
     "date": "2026-12-29"
+  },
+  {
+    "name": "cursor/plugins",
+    "date": "2026-12-30"
+  },
+  {
+    "name": "OpenBMB/VoxCPM",
+    "date": "2026-12-30"
+  },
+  {
+    "name": "opendatalab/MinerU",
+    "date": "2026-12-30"
   }
 ]
