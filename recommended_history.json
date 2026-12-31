@@ -1,21 +1,5 @@
 [
   {
-    "name": "nextlevelbuilder/ui-ux-pro-max-skill",
-    "date": "2026-12-24"
-  },
-  {
-    "name": "stablyai/orca",
-    "date": "2026-12-24"
-  },
-  {
-    "name": "alibaba/open-code-review",
-    "date": "2026-12-24"
-  },
-  {
-    "name": "google-gemini/demolab",
-    "date": "2026-12-24"
-  },
-  {
     "name": "ccch1mneyyy/dsh-TUI",
     "date": "2026-12-25"
   },
@@ -94,5 +78,17 @@
   {
     "name": "opendatalab/MinerU",
     "date": "2026-12-30"
+  },
+  {
+    "name": "bytedance/deer-flow",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "KeygraphHQ/shannon",
+    "date": "2026-12-31"
+  },
+  {
+    "name": "physicsdolphin/nv-uefi-unlocker",
+    "date": "2026-12-31"
   }
 ]
