@@ -1,26 +1,40 @@
 {
   "projects": [
     {
-      "name": "bytedance/deer-flow",
-      "stars": 88029,
-      "lang": "Python",
-      "description": "An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours.",
-      "url": "https://github.com/bytedance/deer-flow"
-    },
-    {
-      "name": "KeygraphHQ/shannon",
-      "stars": 55780,
+      "name": "firecrawl/firecrawl",
+      "stars": 227844,
       "lang": "TypeScript",
-      "description": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
-      "url": "https://github.com/KeygraphHQ/shannon"
+      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "url": "https://github.com/firecrawl/firecrawl"
     },
     {
-      "name": "physicsdolphin/nv-uefi-unlocker",
-      "stars": 7002,
+      "name": "t8y2/motty",
+      "stars": 6613,
+      "lang": "Go",
+      "description": "SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one native window — Go desktop app on Viva, no webview. Also runs in a browser via Docker.",
+      "url": "https://github.com/t8y2/motty"
+    },
+    {
+      "name": "LadybirdBrowser/ladybird",
+      "stars": 73427,
       "lang": "Rust",
-      "description": "UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -&gt; FWSEC/WPR2 -&gt; signed Booter -&gt; general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 &amp; GTX 16 Series.",
-      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker"
+      "description": "Truly independent web browser",
+      "url": "https://github.com/LadybirdBrowser/ladybird"
+    },
+    {
+      "name": "OpenBMB/MiniCPM-o",
+      "stars": 28221,
+      "lang": "Python",
+      "description": "See, listen, and speak while thinking and acting.",
+      "url": "https://github.com/OpenBMB/MiniCPM-o"
+    },
+    {
+      "name": "google/osv-scanner",
+      "stars": 12415,
+      "lang": "Go",
+      "description": "Vulnerability scanner written in Go which uses the data provided by https://osv.dev",
+      "url": "https://github.com/google/osv-scanner"
     }
   ],
-  "date": "2026-12-31"
+  "date": "2027-01-01"
 }

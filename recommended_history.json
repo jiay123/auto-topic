@@ -1,21 +1,5 @@
 [
   {
-    "name": "ccch1mneyyy/dsh-TUI",
-    "date": "2026-12-25"
-  },
-  {
-    "name": "Gamer92000/echo-dot-assist",
-    "date": "2026-12-25"
-  },
-  {
-    "name": "Thysrael/Horizon",
-    "date": "2026-12-25"
-  },
-  {
-    "name": "ccch1mneyyy/dsh-Go",
-    "date": "2026-12-25"
-  },
-  {
     "name": "thesysdev/openui",
     "date": "2026-12-26"
   },
@@ -90,5 +74,25 @@
   {
     "name": "physicsdolphin/nv-uefi-unlocker",
     "date": "2026-12-31"
+  },
+  {
+    "name": "google/osv-scanner",
+    "date": "2027-01-01"
+  },
+  {
+    "name": "LadybirdBrowser/ladybird",
+    "date": "2027-01-01"
+  },
+  {
+    "name": "firecrawl/firecrawl",
+    "date": "2027-01-01"
+  },
+  {
+    "name": "OpenBMB/MiniCPM-o",
+    "date": "2027-01-01"
+  },
+  {
+    "name": "t8y2/motty",
+    "date": "2027-01-01"
   }
 ]
