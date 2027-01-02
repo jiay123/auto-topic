@@ -1,40 +1,12 @@
 {
   "projects": [
     {
-      "name": "firecrawl/firecrawl",
-      "stars": 227844,
-      "lang": "TypeScript",
-      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
-      "url": "https://github.com/firecrawl/firecrawl"
-    },
-    {
-      "name": "t8y2/motty",
-      "stars": 6613,
-      "lang": "Go",
-      "description": "SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one native window — Go desktop app on Viva, no webview. Also runs in a browser via Docker.",
-      "url": "https://github.com/t8y2/motty"
-    },
-    {
-      "name": "LadybirdBrowser/ladybird",
-      "stars": 73427,
-      "lang": "Rust",
-      "description": "Truly independent web browser",
-      "url": "https://github.com/LadybirdBrowser/ladybird"
-    },
-    {
-      "name": "OpenBMB/MiniCPM-o",
-      "stars": 28221,
+      "name": "NVIDIA/SkillEvaluator",
+      "stars": 6194,
       "lang": "Python",
-      "description": "See, listen, and speak while thinking and acting.",
-      "url": "https://github.com/OpenBMB/MiniCPM-o"
-    },
-    {
-      "name": "google/osv-scanner",
-      "stars": 12415,
-      "lang": "Go",
-      "description": "Vulnerability scanner written in Go which uses the data provided by https://osv.dev",
-      "url": "https://github.com/google/osv-scanner"
+      "description": "Multi-tier framework for evaluating AI agent skills and plugins with quality gates, security scanning, harness compatibility checks, semantic overlap detection, synthetic evaluation dataset generation, and live agent evaluation that measures how skills affect agent behavior. Ships reusable CI templates that bring every check to any repository.",
+      "url": "https://github.com/NVIDIA/SkillEvaluator"
     }
   ],
-  "date": "2027-01-01"
+  "date": "2027-01-02"
 }

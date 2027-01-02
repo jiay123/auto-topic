@@ -1,25 +1,5 @@
 [
   {
-    "name": "thesysdev/openui",
-    "date": "2026-12-26"
-  },
-  {
-    "name": "anthropics/claude-code-action",
-    "date": "2026-12-26"
-  },
-  {
-    "name": "future-agi/future-agi",
-    "date": "2026-12-26"
-  },
-  {
-    "name": "google/or-tools",
-    "date": "2026-12-26"
-  },
-  {
-    "name": "0x0funky/agent-sprite-forge",
-    "date": "2026-12-26"
-  },
-  {
     "name": "HeyPuter/everything",
     "date": "2026-12-27"
   },
@@ -94,5 +74,9 @@
   {
     "name": "t8y2/motty",
     "date": "2027-01-01"
+  },
+  {
+    "name": "NVIDIA/SkillEvaluator",
+    "date": "2027-01-02"
   }
 ]
